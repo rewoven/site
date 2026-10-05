@@ -158,6 +158,22 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
       align-items: center; position: relative; z-index: 1;
     }
+    .hero-press {
+      display: inline-flex; align-items: center; gap: 10px; max-width: 100%;
+      padding: 6px 16px 6px 6px; margin: 28px 0 24px; border-radius: 50px;
+      background: var(--white); border: 1px solid var(--green-200);
+      color: var(--green-800); font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(16,185,129,0.08);
+    }
+    .hero-press:hover { border-color: var(--green-500); transform: translateY(-2px); }
+    .hero-press-tag {
+      padding: 4px 10px; border-radius: 50px; background: var(--green-500);
+      color: #fff; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .hero-press svg { flex-shrink: 0; transition: transform 0.3s ease; }
+    .hero-press:hover svg { transform: translateX(3px); }
     .hero-content h1 {
       font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 64px);
       font-weight: 900; line-height: 1.1; color: var(--dark); margin-bottom: 24px;
@@ -570,6 +586,11 @@
     [data-theme="dark"] .hero::after {
       background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
     }
+    [data-theme="dark"] .hero-press {
+      background: #1E293B; color: var(--green-400);
+      border-color: #334155; box-shadow: none;
+    }
+    [data-theme="dark"] .hero-press:hover { border-color: var(--green-500); }
     [data-theme="dark"] .hero-stats-kicker {
       border-top-color: #334155;
     }
@@ -750,10 +771,16 @@
         box-shadow: 0 8px 30px rgba(0,0,0,0.1);
       }
       .hero-stats { flex-direction: column; gap: 20px; }
+      .hero-press { font-size: 13px; gap: 8px; white-space: nowrap; }
+      .hero-press svg { display: none; }
       .impact-grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; }
       .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+    @media (max-width: 350px) {
+      .hero-press { padding: 8px 16px; }
+      .hero-press-tag { display: none; }
     }
   </style>
 </head>
@@ -787,6 +814,11 @@
   <section class="hero">
     <div class="container">
       <div class="hero-content">
+        <a class="hero-press" href="https://www.emirates247.com/dubai-it/dubai-students-launch-ai-powered-app-to-cut-gen-z-fast-fashion-waste/4994" target="_blank" rel="noopener">
+          <span class="hero-press-tag">Press</span>
+          <span>Read our feature in Emirates 24|7</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
         <h1>Making Sustainability <span class="highlight">Simple</span></h1>
         <p>Rewoven is an easy way for people to contribute to environmental change in small steps</p>
         <div class="hero-buttons">
@@ -1226,6 +1258,7 @@
             <li><a href="https://instagram.com/rewoven.app">Instagram</a></li>
             <li><a href="mailto:arhan@rewovenapp.com">Email Us</a></li>
             <li><a href="https://github.com/rewoven" target="_blank">GitHub</a></li>
+            <li><a href="https://www.emirates247.com/dubai-it/dubai-students-launch-ai-powered-app-to-cut-gen-z-fast-fashion-waste/4994" target="_blank" rel="noopener">Press: Emirates 24|7</a></li>
           </ul>
         </div>
       </div>
